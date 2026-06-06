@@ -1,0 +1,22 @@
+name: README Command Verifier
+description: Static checks for README command examples and local file references.
+author: Heart619
+inputs:
+  path:
+    description: Repository path to scan.
+    required: false
+    default: .
+  readme:
+    description: README path relative to the repository path.
+    required: false
+    default: README.md
+  format:
+    description: Output format: text, json, or markdown.
+    required: false
+    default: text
+runs:
+  using: node20
+  main: dist/cli.js
+branding:
+  icon: terminal
+  color: gray-dark

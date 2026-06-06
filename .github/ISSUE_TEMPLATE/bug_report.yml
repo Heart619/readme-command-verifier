@@ -1,0 +1,25 @@
+name: Bug report
+description: Report an incorrect README command finding.
+title: "bug: "
+labels:
+  - bug
+body:
+  - type: textarea
+    id: readme
+    attributes:
+      label: README example
+      description: Paste the smallest README snippet that reproduces the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
