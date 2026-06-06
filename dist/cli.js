@@ -9,7 +9,11 @@ const version = JSON.parse((0, node_fs_1.readFileSync)((0, node_path_1.join)(__d
 function run(argv, env = process.env) {
     try {
         const options = parseArgs(argv, env);
-        const report = (0, index_1.verifyReadme)({ rootDir: options.rootDir, readmePath: options.readmePath });
+        const report = (0, index_1.verifyReadme)({
+            rootDir: options.rootDir,
+            readmePath: options.readmePath,
+            configPath: options.configPath
+        });
         const rendered = render(report, options.format);
         if (options.output) {
             (0, node_fs_1.writeFileSync)(options.output, rendered);
@@ -31,6 +35,7 @@ function parseArgs(argv, env) {
     const options = {
         rootDir: env.INPUT_PATH || process.cwd(),
         readmePath: env.INPUT_README || undefined,
+        configPath: env.INPUT_CONFIG || undefined,
         format: parseFormat(env.INPUT_FORMAT || 'text')
     };
     for (let index = 0; index < argv.length; index += 1) {
@@ -49,6 +54,10 @@ function parseArgs(argv, env) {
         }
         if (arg === '--format') {
             options.format = parseFormat(readRequiredValue(argv, (index += 1), '--format'));
+            continue;
+        }
+        if (arg === '--config') {
+            options.configPath = readRequiredValue(argv, (index += 1), '--config');
             continue;
         }
         if (arg === '--output') {
@@ -86,7 +95,7 @@ function render(report, format) {
 }
 function helpText() {
     return [
-        'Usage: readme-command-verifier [path] [--readme README.md] [--format text|json|markdown] [--output file]',
+        'Usage: readme-command-verifier [path] [--readme README.md] [--config config.json] [--format text|json|markdown] [--output file]',
         '',
         'Static checks for README command examples. Commands are parsed, not executed.',
         ''

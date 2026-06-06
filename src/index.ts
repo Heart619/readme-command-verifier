@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { applyIgnores, readConfig } from './config';
 import { inspectCommand } from './inspectors';
 import { extractCommands } from './markdown';
 import { readPackageMetadata } from './package-json';
@@ -41,7 +42,9 @@ export function verifyReadme(options: VerifyOptions): Report {
     findings.push(...inspectCommand(command, rootDir, metadata.scripts));
   }
 
-  return toReport(rootDir, readmePath, commands, findings);
+  const config = readConfig(rootDir, options.configPath);
+
+  return toReport(rootDir, readmePath, commands, applyIgnores(findings, config.ignore));
 }
 
 function toReport(

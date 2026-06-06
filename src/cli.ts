@@ -7,6 +7,7 @@ import type { OutputFormat } from './types';
 interface CliOptions {
   rootDir: string;
   readmePath?: string;
+  configPath?: string;
   format: OutputFormat;
   output?: string;
 }
@@ -18,7 +19,11 @@ const version = JSON.parse(readFileSync(join(__dirname, '..', 'package.json'), '
 export function run(argv: string[], env: NodeJS.ProcessEnv = process.env): number {
   try {
     const options = parseArgs(argv, env);
-    const report = verifyReadme({ rootDir: options.rootDir, readmePath: options.readmePath });
+    const report = verifyReadme({
+      rootDir: options.rootDir,
+      readmePath: options.readmePath,
+      configPath: options.configPath
+    });
     const rendered = render(report, options.format);
 
     if (options.output) {
@@ -42,6 +47,7 @@ function parseArgs(argv: string[], env: NodeJS.ProcessEnv): CliOptions {
   const options: CliOptions = {
     rootDir: env.INPUT_PATH || process.cwd(),
     readmePath: env.INPUT_README || undefined,
+    configPath: env.INPUT_CONFIG || undefined,
     format: parseFormat(env.INPUT_FORMAT || 'text')
   };
 
@@ -61,6 +67,10 @@ function parseArgs(argv: string[], env: NodeJS.ProcessEnv): CliOptions {
     }
     if (arg === '--format') {
       options.format = parseFormat(readRequiredValue(argv, (index += 1), '--format'));
+      continue;
+    }
+    if (arg === '--config') {
+      options.configPath = readRequiredValue(argv, (index += 1), '--config');
       continue;
     }
     if (arg === '--output') {
@@ -103,7 +113,7 @@ function render(report: ReturnType<typeof verifyReadme>, format: OutputFormat): 
 
 function helpText(): string {
   return [
-    'Usage: readme-command-verifier [path] [--readme README.md] [--format text|json|markdown] [--output file]',
+    'Usage: readme-command-verifier [path] [--readme README.md] [--config config.json] [--format text|json|markdown] [--output file]',
     '',
     'Static checks for README command examples. Commands are parsed, not executed.',
     ''
