@@ -1,5 +1,10 @@
 # README Command Verifier
 
+[![CI](https://github.com/Heart619/readme-command-verifier/actions/workflows/ci.yml/badge.svg)](https://github.com/Heart619/readme-command-verifier/actions/workflows/ci.yml)
+[![Dogfood](https://github.com/Heart619/readme-command-verifier/actions/workflows/dogfood.yml/badge.svg)](https://github.com/Heart619/readme-command-verifier/actions/workflows/dogfood.yml)
+[![Release](https://img.shields.io/github/v/release/Heart619/readme-command-verifier)](https://github.com/Heart619/readme-command-verifier/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Static checks for README command examples. It helps maintainers catch stale `npm run` scripts and local file references before users copy commands that cannot work.
 
 The verifier parses Markdown and never executes commands.
@@ -45,7 +50,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: Heart619/readme-command-verifier@v0.1.0
+      - uses: Heart619/readme-command-verifier@v0.1.1
         with:
           path: .
           readme: README.md
