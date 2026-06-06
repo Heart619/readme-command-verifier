@@ -2,7 +2,6 @@
 
 ## Near Term
 
-- Add config-based ignore rules for known intentional examples.
 - Add SARIF output for code scanning integrations.
 - Improve command tokenization for multiline shell examples.
 

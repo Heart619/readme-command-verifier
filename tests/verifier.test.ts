@@ -97,4 +97,43 @@ describe('verifyReadme', () => {
       rmSync(root, { recursive: true, force: true });
     }
   });
+
+  test('ignores matching findings from config file', () => {
+    const root = fixture();
+    try {
+      writeFileSync(join(root, 'package.json'), JSON.stringify({ scripts: {} }, null, 2));
+      writeFileSync(
+        join(root, 'README.md'),
+        ['# Fixture', '', '```sh', 'npm run generated-docs', 'npm run missing', '```'].join('\n')
+      );
+      writeFileSync(
+        join(root, 'readme-command-verifier.config.json'),
+        JSON.stringify(
+          {
+            ignore: [
+              {
+                ruleId: 'missing-package-script',
+                commandIncludes: 'generated-docs'
+              }
+            ]
+          },
+          null,
+          2
+        )
+      );
+
+      const report = verifyReadme({ rootDir: root });
+
+      expect(report.summary.errorCount).toBe(1);
+      expect(report.findings).toMatchObject([
+        {
+          ruleId: 'missing-package-script',
+          command: 'npm run missing',
+          reference: 'missing'
+        }
+      ]);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
 });

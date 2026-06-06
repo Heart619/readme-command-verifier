@@ -19,6 +19,7 @@ npm install --save-dev readme-command-verifier
 ```sh
 npx readme-command-verifier .
 npx readme-command-verifier . --format json
+npx readme-command-verifier . --config readme-command-verifier.config.json
 npx readme-command-verifier . --format markdown --output readme-command-report.md
 ```
 
@@ -57,6 +58,23 @@ jobs:
 - `yarn <script>` is treated as a package script unless it is a known Yarn built-in.
 - File-based commands such as `node scripts/build.js`, `python tools/check.py`, `bash scripts/setup.sh`, and `./bin/tool` reference files that exist.
 - Shell commands are extracted from shell-like fenced code blocks and inline code.
+
+## Config
+
+Create `readme-command-verifier.config.json` to ignore intentional examples:
+
+```json
+{
+  "ignore": [
+    {
+      "ruleId": "missing-package-script",
+      "commandIncludes": "generated-docs"
+    }
+  ]
+}
+```
+
+Ignore rules can match by `ruleId`, `commandIncludes`, and `reference`. All fields present in a rule must match.
 
 ## Output Formats
 

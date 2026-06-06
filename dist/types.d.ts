@@ -3,6 +3,7 @@ export type OutputFormat = 'text' | 'json' | 'markdown';
 export interface VerifyOptions {
     rootDir: string;
     readmePath?: string;
+    configPath?: string;
 }
 export interface CommandExample {
     command: string;
@@ -30,4 +31,12 @@ export interface Report {
     summary: Summary;
     commands: CommandExample[];
     findings: Finding[];
+}
+export interface IgnoreRule {
+    ruleId?: string;
+    commandIncludes?: string;
+    reference?: string;
+}
+export interface VerifierConfig {
+    ignore: IgnoreRule[];
 }

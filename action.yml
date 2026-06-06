@@ -14,6 +14,10 @@ inputs:
     description: Output format: text, json, or markdown.
     required: false
     default: text
+  config:
+    description: Optional config path relative to the repository path.
+    required: false
+    default: readme-command-verifier.config.json
 runs:
   using: node20
   main: dist/cli.js

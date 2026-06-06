@@ -4,6 +4,7 @@ exports.renderText = exports.renderMarkdown = exports.renderJson = void 0;
 exports.verifyReadme = verifyReadme;
 const node_fs_1 = require("node:fs");
 const node_path_1 = require("node:path");
+const config_1 = require("./config");
 const inspectors_1 = require("./inspectors");
 const markdown_1 = require("./markdown");
 const package_json_1 = require("./package-json");
@@ -31,7 +32,8 @@ function verifyReadme(options) {
     for (const command of commands) {
         findings.push(...(0, inspectors_1.inspectCommand)(command, rootDir, metadata.scripts));
     }
-    return toReport(rootDir, readmePath, commands, findings);
+    const config = (0, config_1.readConfig)(rootDir, options.configPath);
+    return toReport(rootDir, readmePath, commands, (0, config_1.applyIgnores)(findings, config.ignore));
 }
 function toReport(rootDir, readmePath, commands, findings) {
     return {
