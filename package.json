@@ -1,6 +1,6 @@
 {
   "name": "readme-command-verifier",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Static verifier for README command examples and local references.",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

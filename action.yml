@@ -11,7 +11,7 @@ inputs:
     required: false
     default: README.md
   format:
-    description: Output format: text, json, or markdown.
+    description: "Output format: text, json, or markdown."
     required: false
     default: text
   config:
